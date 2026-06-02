@@ -1,0 +1,23 @@
+name = "tic-tac-cube"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+# Serve the static game files in ./public (index.html + assets).
+# Requests that match a static file are served directly; everything
+# else (e.g. /api/*) invokes the Worker in src/index.ts.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# One Durable Object class: GameRoom. Each room code maps to one
+# instance that holds the authoritative board state and relays the
+# two players over a WebSocket.
+[[durable_objects.bindings]]
+name = "GAME_ROOM"
+class_name = "GameRoom"
+
+# SQLite-backed DO => works on the Workers free plan and supports the
+# WebSocket Hibernation API.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom"]
